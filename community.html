@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>加入社群 - 趣缘星球</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#FF6B6B',
+            card: '#FAFAFA'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <main class="min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="pt-[var(--safe-top)] bg-white border-b border-gray-200">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <button onclick="history.back()" class="w-8 h-8 flex items-center justify-center">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h1 class="text-lg font-semibold">加入社群</h1>
+        <div class="w-8"></div>
+      </div>
+    </header>
+
+    <!-- 社群列表 -->
+    <div class="flex-1 px-4 py-6">
+      <div class="space-y-4">
+        <!-- 社群卡片1 -->
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="relative h-48">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=200&fit=crop&crop=center" alt="摄影爱好者社群" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-brand text-white px-2 py-1 rounded-full text-xs font-medium">
+              热门
+            </div>
+            <div class="absolute top-3 right-3 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
+              1.2k 成员
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">摄影爱好者社群</h3>
+            <p class="text-sm text-gray-600 mb-3">分享摄影技巧，交流拍摄心得，一起记录生活中的美好瞬间。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                </svg>
+                1,234 成员
+              </div>
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/>
+                </svg>
+                每日活跃
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button class="bg-brand text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors">
+                加入社群
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 社群卡片2 -->
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="relative h-48">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop&crop=center" alt="健身运动社群" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+              推荐
+            </div>
+            <div class="absolute top-3 right-3 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
+              856 成员
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">健身运动社群</h3>
+            <p class="text-sm text-gray-600 mb-3">一起挥洒汗水，分享健身心得，互相监督，共同追求健康生活。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                </svg>
+                856 成员
+              </div>
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/>
+                </svg>
+                活跃度高
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button class="bg-brand text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors">
+                加入社群
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 社群卡片3 -->
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="relative h-48">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=200&fit=crop&crop=center" alt="美食分享社群" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+              新建
+            </div>
+            <div class="absolute top-3 right-3 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
+              342 成员
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">美食分享社群</h3>
+            <p class="text-sm text-gray-600 mb-3">分享美食制作心得，推荐好吃的餐厅，一起探索舌尖上的美味。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                </svg>
+                342 成员
+              </div>
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/>
+                </svg>
+                快速增长
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button class="bg-brand text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors">
+                加入社群
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 社群卡片4 -->
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="relative h-48">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=200&fit=crop&crop=center" alt="读书交流社群" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-purple-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+              精品
+            </div>
+            <div class="absolute top-3 right-3 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
+              678 成员
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">读书交流社群</h3>
+            <p class="text-sm text-gray-600 mb-3">分享阅读心得，推荐好书，在书香中遇见志同道合的朋友。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                </svg>
+                678 成员
+              </div>
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/>
+                </svg>
+                深度交流
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button class="bg-brand text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors">
+                加入社群
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 社群卡片5 -->
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="relative h-48">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=200&fit=crop&crop=center" alt="旅行分享社群" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+              活跃
+            </div>
+            <div class="absolute top-3 right-3 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
+              923 成员
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">旅行分享社群</h3>
+            <p class="text-sm text-gray-600 mb-3">分享旅行攻略，记录美好旅程，一起探索世界的精彩。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                </svg>
+                923 成员
+              </div>
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/>
+                </svg>
+                经常互动
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button class="bg-brand text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors">
+                加入社群
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 社群卡片6 -->
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div class="relative h-48">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop&crop=center" alt="音乐爱好者社群" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 bg-pink-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+              音乐
+            </div>
+            <div class="absolute top-3 right-3 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
+              567 成员
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">音乐爱好者社群</h3>
+            <p class="text-sm text-gray-600 mb-3">分享音乐心得，推荐好听的歌曲，一起感受音乐的魅力。</p>
+            <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                </svg>
+                567 成员
+              </div>
+              <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/>
+                </svg>
+                音乐分享
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button class="bg-brand text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors">
+                加入社群
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

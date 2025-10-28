@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <title>趣缘星球 · 我的</title>
+  <!-- 环境配置 -->
+  <script src="env-config.js"></script>
+  <script src="config.js"></script>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 
+            brand: { DEFAULT: '#6C5CE7', dark: '#5B4BD0' }, 
+            card: '#E5E7EB',
+            blue: {
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB'
+            }
+          },
+          fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','Helvetica Neue','PingFang SC','Noto Sans CJK SC','Microsoft YaHei','Arial','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+    .gradient-bg {
+      background-image: linear-gradient(to top, #4facfe 20%, #498AFF 80%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+  <!-- 安全区铺底 -->
+  <div class="fixed inset-x-0 top-0 h-[var(--safe-top)] gradient-bg"></div>
+  <div class="fixed inset-x-0 bottom-0 h-[var(--safe-bottom)] bg-gray-50"></div>
+
+  <main class="min-h-screen flex flex-col pb-[calc(var(--safe-bottom)+80px)]">
+    <!-- 顶部蓝色渐变区域 -->
+    <div class="gradient-bg pt-[var(--safe-top)] pb-6">
+      <!-- 用户信息卡片 -->
+      <section id="user-profile" class="px-4 mt-4">
+        <!-- 已登录状态 -->
+        <div id="logged-in-section" class="hidden">
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div id="user-info-clickable" class="flex items-center gap-4 cursor-pointer hover:bg-gray-50 rounded-lg p-2 -m-2 transition-colors">
+                <img id="user-avatar" src="assets/logo.jpg" alt="用户头像" class="w-16 h-16 rounded-full object-cover">
+                <div>
+                  <div id="user-nickname" class="text-xl font-bold text-gray-800">奋斗的青春</div>
+                  <div class="text-sm text-gray-500">点击编辑个人信息</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <svg class="w-5 h-5 text-gray-400 ml-auto mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+            </div>
+            
+
+          </div>
+        </div>
+
+        <!-- 未登录状态 -->
+        <div id="not-logged-in-section">
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center">
+                  <svg class="w-8 h-8 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xl font-bold text-gray-800">欢迎来到趣缘星球</div>
+                  <div class="text-sm text-gray-500 mt-1">登录后发现更多精彩</div>
+                </div>
+              </div>
+              <button id="login-btn" class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                登录
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 功能图标网格 -->
+    <section class="px-4 py-6 bg-gray-50">
+      <div class="grid grid-cols-3 gap-6">
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 bg-pink-100 rounded-2xl flex items-center justify-center mb-2">
+<svg t="1761405609624" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="9708" width="128" height="128"><path d="M244.869565 359.824696c0 49.018435 50.888348 94.319304 133.498435 118.828521 82.610087 24.486957 184.386783 24.486957 266.99687 0 82.610087-24.509217 133.498435-69.810087 133.498434-118.828521 0-75.776-119.54087-137.216-266.996869-137.216S244.869565 284.048696 244.869565 359.824696z m266.99687 178.487652c-109.056 0-202.841043-33.613913-244.290783-81.764174C252.972522 473.510957 244.869565 492.27687 244.869565 512c0 75.776 119.54087 137.216 266.99687 137.216S778.863304 587.776 778.863304 512c0-19.72313-8.102957-38.511304-22.706087-55.429565-41.449739 48.150261-135.234783 81.741913-244.290782 81.741913z m0 155.959652c-110.480696 0-205.289739-34.482087-245.893565-83.656348-13.57913 16.473043-21.103304 34.57113-21.103305 53.559652C244.869565 739.951304 364.410435 801.391304 511.866435 801.391304s266.99687-61.44 266.996869-137.216c0-18.988522-7.501913-37.10887-21.103304-53.559652-40.603826 49.174261-135.41287 83.656348-245.893565 83.656348z" fill="#16AA68" p-id="9709"></path></svg>
+          </div>
+          <div class="text-center">
+            <div id="user-points" class="text-lg font-bold text-brand" style="display: none;">1250</div>
+            <div class="text-sm text-gray-700">积分</div>
+          </div>
+        </div>
+        
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center mb-2">
+            <svg t="1761405544467" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8659" width="128" height="128"><path d="M235.8 67.9C153 87.4 87.4 153 67.9 235.8L235.8 67.9z" fill="#FF6968" p-id="8660"></path><path d="M301.7 62H287C163.3 62 62 163.3 62 287v14.7L301.7 62z" fill="#FF6867" p-id="8661"></path><path d="M361.7 62H287C163.3 62 62 163.3 62 287v74.7L361.7 62z" fill="#FF6866" p-id="8662"></path><path d="M421.6 62H287C163.3 62 62 163.3 62 287v134.6L421.6 62z" fill="#FF6765" p-id="8663"></path><path d="M481.6 62H287c-19.4 0-38.3 2.5-56.3 7.2L69.2 230.7c-4.7 18-7.2 36.9-7.2 56.3v194.6L481.6 62z" fill="#FF6764" p-id="8664"></path><path d="M62 541.6L541.6 62H297.9L62 297.9z" fill="#FF6763" p-id="8665"></path><path d="M62 601.6L601.6 62H357.8L62 357.8z" fill="#FF6662" p-id="8666"></path><path d="M62 417.8v243.7L661.5 62H417.8z" fill="#FF6661" p-id="8667"></path><path d="M62 477.8v243.7L721.5 62H477.8z" fill="#FF6560" p-id="8668"></path><path d="M737 62H537.8L62 537.8V737c0 13.9 1.3 27.5 3.7 40.8l712-712C764.5 63.3 750.9 62 737 62z" fill="#FF655F" p-id="8669"></path><path d="M737 62H597.7L62 597.7V737c0 30.8 6.3 60.1 17.6 86.9L823.9 79.6C797.1 68.3 767.8 62 737 62z" fill="#FF655E" p-id="8670"></path><path d="M862.8 100.7C826.8 76.3 783.5 62 737 62h-79.3L62 657.7V737c0 46.5 14.3 89.8 38.7 125.8l762.1-762.1z" fill="#FF645D" p-id="8671"></path><path d="M895.6 127.8C854.9 87.2 798.7 62 737 62h-19.3L62 717.7V737c0 61.7 25.2 117.9 65.8 158.6l767.8-767.8z" fill="#FF645C" p-id="8672"></path><path d="M65.2 774.5C75.6 835.8 111 889 160.6 922.8l762.3-762.3c-33.9-49.5-87-85-148.3-95.4L65.2 774.5z" fill="#FF635B" p-id="8673"></path><path d="M78.5 821.2c22.4 55.1 66.2 99.6 120.8 122.9l744.8-744.8c-23.3-54.7-67.8-98.4-122.9-120.8L78.5 821.2z" fill="#FF635A" p-id="8674"></path><path d="M99.2 860.5c33 49.9 85.3 86.1 146.1 97.6l712.8-712.8c-11.5-60.8-47.7-113.1-97.6-146.1L99.2 860.5z" fill="#FF635A" p-id="8675"></path><path d="M962 287c0-63-26.2-120.1-68.3-161.1L125.9 893.7C166.9 935.8 224 962 287 962h14.3L962 301.3V287z" fill="#FF6259" p-id="8676"></path><path d="M962 287c0-47.8-15.1-92.2-40.7-128.7l-763 763C194.8 946.9 239.2 962 287 962h74.3L962 361.3V287z" fill="#FF6258" p-id="8677"></path><path d="M962 287c0-32.1-6.8-62.7-19.1-90.4L196.6 942.9c27.7 12.3 58.3 19.1 90.4 19.1h134.3L962 421.3V287z" fill="#FF6157" p-id="8678"></path><path d="M287 962h194.2L962 481.2V287c0-15.4-1.6-30.4-4.5-44.9L242.1 957.5c14.5 2.9 29.5 4.5 44.9 4.5z" fill="#FF6156" p-id="8679"></path><path d="M541.2 962L962 541.2V297.5L297.5 962z" fill="#FF6155" p-id="8680"></path><path d="M601.2 962L962 601.2V357.5L357.5 962z" fill="#FF6054" p-id="8681"></path><path d="M661.2 962L962 661.2V417.4L417.4 962z" fill="#FF6053" p-id="8682"></path><path d="M721.1 962L962 721.1V477.4L477.4 962z" fill="#FF5F52" p-id="8683"></path><path d="M962 737V537.4L537.4 962H737c17.1 0 33.7-1.9 49.7-5.6l169.7-169.7c3.7-16 5.6-32.6 5.6-49.7z" fill="#FF5F51" p-id="8684"></path><path d="M962 597.4L597.4 962H737c123.8 0 225-101.3 225-225V597.4z" fill="#FF5F50" p-id="8685"></path><path d="M962 657.3L657.3 962H737c123.8 0 225-101.3 225-225v-79.7z" fill="#FF5E4F" p-id="8686"></path><path d="M962 717.3L717.3 962H737c123.8 0 225-101.3 225-225v-19.7z" fill="#FF5E4E" p-id="8687"></path><path d="M957.5 781.8L781.8 957.5c88-18 157.7-87.7 175.7-175.7z" fill="#FF5D4D" p-id="8688"></path><path d="M701 728H323c-19.9 0-36-16.1-36-36V386c0-19.9 16.1-36 36-36h378c19.9 0 36 16.1 36 36v306c0 19.9-16.1 36-36 36z" fill="#FFCDCB" p-id="8689"></path><path d="M431 404c-14.9 0-27-12.1-27-27v-54c0-14.9 12.1-27 27-27s27 12.1 27 27v54c0 14.9-12.1 27-27 27zM593 404c-14.9 0-27-12.1-27-27v-54c0-14.9 12.1-27 27-27s27 12.1 27 27v54c0 14.9-12.1 27-27 27z" fill="#FFE9E9" p-id="8690"></path><path d="M502.4 624.2l-0.4 0.4c-7 7-18.4 7-25.5 0l-65.8-65.8c-7-7-7-18.4 0-25.5l0.4-0.4c7-7 18.4-7 25.5 0l65.8 65.8c7 7.1 7 18.5 0 25.5z" fill="#FFFFFF" p-id="8691"></path><path d="M482.3 624.6l-0.4-0.4c-7-7-7-18.4 0-25.5l105.5-105.5c7-7 18.4-7 25.5 0l0.4 0.4c7 7 7 18.4 0 25.5L507.7 624.6c-7 7-18.4 7-25.4 0z" fill="#FFFFFF" p-id="8692"></path></svg>
+          </div>
+          <div class="text-center">
+            <div id="user-checkin" class="text-lg font-bold text-orange-500" style="display: none;">7</div>
+            <div class="text-sm text-gray-700">签到</div>
+          </div>
+        </div>
+        
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center mb-2">
+            <svg class="w-6 h-6 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+            </svg>
+          </div>
+          <span class="text-sm text-gray-700">设置</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能列表 -->
+    <section class="px-4 pb-6 bg-gray-50">
+      <div class="space-y-1">
+        <div class="bg-white rounded-xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-pink-500" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <span class="text-gray-800 font-medium">兴趣标签</span>
+          </div>
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </div>
+        
+        <div class="bg-white rounded-xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="8" cy="9" r="3"/>
+                <circle cx="16" cy="9" r="3"/>
+                <path d="M2 20a6 6 0 0 1 12 0"/>
+                <path d="M10 20a6 6 0 0 1 12 0"/>
+              </svg>
+            </div>
+            <span class="text-gray-800 font-medium">我的社群</span>
+          </div>
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </div>
+        
+        <div class="bg-white rounded-xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <span class="text-gray-800 font-medium">我的成长</span>
+          </div>
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </div>
+        
+        <!-- 退出登录 -->
+        <div id="logout-item" class="bg-white rounded-xl p-4" style="display: none;">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+              </div>
+              <span class="text-gray-800 font-medium">退出登录</span>
+            </div>
+            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部 Tabbar -->
+  <nav class="fixed left-0 right-0 bottom-0 pb-[calc(var(--safe-bottom)+8px)] bg-white border-t border-gray-200">
+    <div class="mx-auto max-w-screen-sm px-4 py-1 grid grid-cols-4">
+      <a href="index.html" class="tab-item flex flex-col items-center justify-center py-1 text-xs text-gray-600">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10l9-7 9 7"/>
+          <path d="M9 22V12h6v10"/>
+          <path d="M3 10v10h6"/>
+          <path d="M21 10v10h-6"/>
+        </svg>
+        <span class="mt-0.5">首页</span>
+      </a>
+      <a href="group.html" class="tab-item flex flex-col items-center justify-center py-1 text-xs text-gray-600">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="9" r="3"/>
+          <circle cx="16" cy="9" r="3"/>
+          <path d="M2 20a6 6 0 0 1 12 0"/>
+          <path d="M10 20a6 6 0 0 1 12 0"/>
+        </svg>
+        <span class="mt-0.5">组个局</span>
+      </a>
+      <a href="bubble.html" class="tab-item flex flex-col items-center justify-center py-1 text-xs text-gray-600">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2a3 3 0 0 0 3 3h7l4 3v-3h0a3 3 0 0 0 3-3Z"/>
+        </svg>
+        <span class="mt-0.5">冒个泡</span>
+      </a>
+      <a href="mine.html" class="tab-item flex flex-col items-center justify-center py-1 text-xs text-gray-600">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="7" r="3"/>
+          <path d="M5 21a7 7 0 0 1 14 0"/>
+        </svg>
+        <span class="mt-0.5">我的</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- 登录弹窗 -->
+  <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm mx-auto">
+      <!-- 弹窗头部 -->
+      <div class="flex items-center justify-between p-6 border-b border-gray-100">
+        <h2 class="text-xl font-bold text-gray-800">登录</h2>
+        <button id="close-modal" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- 登录表单 -->
+      <form id="login-form" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">手机号/邮箱</label>
+          <input type="text" id="username" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent outline-none transition-colors" placeholder="请输入手机号或邮箱">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+          <input type="password" id="password" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent outline-none transition-colors" placeholder="请输入密码">
+        </div>
+        
+        <div class="flex items-center justify-between">
+          <label class="flex items-center">
+            <input type="checkbox" id="remember-me" class="w-4 h-4 text-brand border-gray-300 rounded focus:ring-brand">
+            <span class="ml-2 text-sm text-gray-600">记住我</span>
+          </label>
+          <a href="#" class="text-sm text-brand hover:text-brand-dark">忘记密码？</a>
+        </div>
+        
+        <button type="submit" class="w-full bg-brand text-white py-3 rounded-lg font-medium hover:bg-brand-dark transition-colors">
+          登录
+        </button>
+        
+        <div class="text-center">
+          <span class="text-sm text-gray-500">还没有账号？</span>
+          <a href="#" id="show-register" class="text-sm text-brand hover:text-brand-dark ml-1">立即注册</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 注册弹窗 -->
+  <div id="register-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm mx-auto">
+      <!-- 弹窗头部 -->
+      <div class="flex items-center justify-between p-6 border-b border-gray-100">
+        <h2 class="text-xl font-bold text-gray-800">注册</h2>
+        <button id="close-register-modal" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- 注册表单 -->
+      <form id="register-form" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">用户名</label>
+          <input type="text" id="reg-username" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent outline-none transition-colors" placeholder="请输入用户名">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">邮箱</label>
+          <input type="email" id="reg-email" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent outline-none transition-colors" placeholder="请输入邮箱">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+          <input type="password" id="reg-password" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent outline-none transition-colors" placeholder="请输入密码">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">确认密码</label>
+          <input type="password" id="reg-confirm-password" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent outline-none transition-colors" placeholder="请再次输入密码">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">昵称</label>
+          <input type="text" id="reg-nickname" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent outline-none transition-colors" placeholder="请输入昵称">
+        </div>
+        
+        <button type="submit" class="w-full bg-brand text-white py-3 rounded-lg font-medium hover:bg-brand-dark transition-colors">
+          注册
+        </button>
+        
+        <div class="text-center">
+          <span class="text-sm text-gray-500">已有账号？</span>
+          <a href="#" id="show-login" class="text-sm text-brand hover:text-brand-dark ml-1">立即登录</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 编辑用户信息弹窗 -->
+  <div id="edit-profile-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between p-6 border-b border-gray-100">
+        <h2 class="text-xl font-bold text-gray-800">编辑个人信息</h2>
+        <button id="close-edit-profile-modal" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <form id="edit-profile-form" class="p-6 space-y-6">
+        <!-- 头像上传 -->
+        <div class="text-center">
+          <div class="relative inline-block">
+            <img id="edit-avatar-preview" src="assets/logo.jpg" alt="头像预览" class="w-24 h-24 rounded-full object-cover border-4 border-gray-100">
+            <label for="avatar-upload" class="absolute bottom-0 right-0 w-8 h-8 bg-brand text-white rounded-full flex items-center justify-center cursor-pointer hover:bg-brand-dark transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </label>
+            <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+          </div>
+          <p class="text-sm text-gray-500 mt-2">点击相机图标更换头像</p>
+        </div>
+
+        <!-- 昵称输入 -->
+        <div>
+          <label for="edit-nickname" class="block text-sm font-medium text-gray-700 mb-2">昵称</label>
+          <input type="text" id="edit-nickname" name="nickname" required 
+                 class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent transition-colors"
+                 placeholder="请输入昵称" maxlength="20">
+          <p class="text-xs text-gray-500 mt-1">2-20个字符</p>
+        </div>
+
+        <button type="submit" class="w-full bg-brand text-white py-3 rounded-lg font-medium hover:bg-brand-dark transition-colors">
+          保存修改
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 登录状态管理
+    class LoginManager {
+      constructor() {
+        this.isLoggedIn = false;
+        this.userInfo = null;
+        this.init();
+      }
+
+      init() {
+        // 检查本地存储的登录状态和JWT token
+        const authToken = localStorage.getItem('authToken');
+        const savedUserInfo = localStorage.getItem('userInfo');
+        
+        if (authToken && savedUserInfo) {
+          // 先恢复登录状态，再异步验证token
+          this.isLoggedIn = true;
+          this.userInfo = JSON.parse(savedUserInfo);
+          this.updateUI();
+          
+          // 异步验证token是否有效
+          this.verifyToken(authToken).then(isValid => {
+            if (!isValid) {
+              // token无效，清除存储并更新UI
+              console.log('Token已过期，请重新登录');
+              this.clearAuthData();
+            }
+          }).catch(error => {
+            // 网络错误或服务器错误，保持登录状态
+            console.warn('Token验证失败，可能是网络问题:', error);
+            // 不清除登录状态，让用户继续使用
+          });
+        }
+        
+        this.bindEvents();
+      }
+
+      // 验证JWT token
+      async verifyToken(token) {
+        try {
+          const response = await fetch(window.APP_CONFIG.getApiUrl('/api/auth/verify'), {
+            method: 'GET',
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+          
+          return response.ok;
+        } catch (error) {
+          console.error('Token验证失败:', error);
+          return false;
+        }
+      }
+
+      // 清除认证数据
+      clearAuthData() {
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('userInfo');
+        sessionStorage.removeItem('loginState');
+        sessionStorage.removeItem('userInfo');
+        this.isLoggedIn = false;
+        this.userInfo = null;
+        this.updateUI();
+      }
+
+      bindEvents() {
+        // 登录按钮点击事件
+        const loginBtn = document.getElementById('login-btn');
+        if (loginBtn) {
+          loginBtn.addEventListener('click', () => this.showLoginModal());
+        }
+
+        // 关闭登录弹窗事件
+        const closeModal = document.getElementById('close-modal');
+        const loginModal = document.getElementById('login-modal');
+        
+        if (closeModal) {
+          closeModal.addEventListener('click', () => this.hideLoginModal());
+        }
+        
+        if (loginModal) {
+          loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+              this.hideLoginModal();
+            }
+          });
+        }
+
+        // 关闭注册弹窗事件
+        const closeRegisterModal = document.getElementById('close-register-modal');
+        const registerModal = document.getElementById('register-modal');
+        
+        if (closeRegisterModal) {
+          closeRegisterModal.addEventListener('click', () => this.hideRegisterModal());
+        }
+        
+        if (registerModal) {
+          registerModal.addEventListener('click', (e) => {
+            if (e.target === registerModal) {
+              this.hideRegisterModal();
+            }
+          });
+        }
+
+        // 显示注册弹窗事件
+        const showRegisterLink = document.getElementById('show-register');
+        if (showRegisterLink) {
+          showRegisterLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.hideLoginModal();
+            this.showRegisterModal();
+          });
+        }
+
+        // 显示登录弹窗事件
+        const showLoginLink = document.getElementById('show-login');
+        if (showLoginLink) {
+          showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.hideRegisterModal();
+            this.showLoginModal();
+          });
+        }
+
+        // 登录表单提交事件
+        const loginForm = document.getElementById('login-form');
+        if (loginForm) {
+          loginForm.addEventListener('submit', (e) => this.handleLogin(e));
+        }
+
+        // 注册表单提交事件
+        const registerForm = document.getElementById('register-form');
+        if (registerForm) {
+          registerForm.addEventListener('submit', (e) => this.handleRegister(e));
+        }
+
+        // 编辑用户信息事件
+        const userInfoClickable = document.getElementById('user-info-clickable');
+        if (userInfoClickable) {
+          userInfoClickable.addEventListener('click', () => this.showEditProfileModal());
+        }
+
+        // 关闭编辑用户信息弹窗事件
+        const closeEditProfileModal = document.getElementById('close-edit-profile-modal');
+        const editProfileModal = document.getElementById('edit-profile-modal');
+        
+        if (closeEditProfileModal) {
+          closeEditProfileModal.addEventListener('click', () => this.hideEditProfileModal());
+        }
+        
+        if (editProfileModal) {
+          editProfileModal.addEventListener('click', (e) => {
+            if (e.target === editProfileModal) {
+              this.hideEditProfileModal();
+            }
+          });
+        }
+
+        // 头像上传事件
+        const avatarUpload = document.getElementById('avatar-upload');
+        if (avatarUpload) {
+          avatarUpload.addEventListener('change', (e) => this.handleAvatarUpload(e));
+        }
+
+        // 编辑用户信息表单提交事件
+        const editProfileForm = document.getElementById('edit-profile-form');
+        if (editProfileForm) {
+          editProfileForm.addEventListener('submit', (e) => this.handleEditProfile(e));
+        }
+
+        // 退出登录按钮点击事件
+        const logoutItem = document.getElementById('logout-item');
+        if (logoutItem) {
+          logoutItem.addEventListener('click', () => this.showLogoutConfirm());
+        }
+
+        // 设置按钮点击事件（退出登录）
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('.app-aside') && e.target.closest('a[href="#"]')) {
+            const settingsLink = e.target.closest('a');
+            if (settingsLink && settingsLink.querySelector('svg')) {
+              e.preventDefault();
+              this.showLogoutConfirm();
+            }
+          }
+        });
+      }
+
+      showLoginModal() {
+        const modal = document.getElementById('login-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      hideLoginModal() {
+        const modal = document.getElementById('login-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      }
+
+      showRegisterModal() {
+        const modal = document.getElementById('register-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      hideRegisterModal() {
+        const modal = document.getElementById('register-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      }
+
+      // 验证注册表单
+      validateRegisterForm(username, email, password, confirmPassword, nickname) {
+        // 用户名验证
+        if (!username || username.length < 3) {
+          return { valid: false, message: '用户名至少需要3个字符' };
+        }
+        
+        if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+          return { valid: false, message: '用户名只能包含字母、数字和下划线' };
+        }
+
+        // 邮箱验证
+        if (!email) {
+          return { valid: false, message: '请输入邮箱地址' };
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          return { valid: false, message: '请输入有效的邮箱地址' };
+        }
+
+        // 密码验证
+        if (!password || password.length < 6) {
+          return { valid: false, message: '密码至少需要6个字符' };
+        }
+
+        // 确认密码验证
+        if (password !== confirmPassword) {
+          return { valid: false, message: '两次输入的密码不一致' };
+        }
+
+        // 昵称验证
+        if (!nickname || nickname.length < 2) {
+          return { valid: false, message: '昵称至少需要2个字符' };
+        }
+
+        return { valid: true };
+      }
+
+      async handleRegister(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('reg-username').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const password = document.getElementById('reg-password').value;
+        const confirmPassword = document.getElementById('reg-confirm-password').value;
+        const nickname = document.getElementById('reg-nickname').value.trim();
+
+        // 表单验证
+        const validation = this.validateRegisterForm(username, email, password, confirmPassword, nickname);
+        if (!validation.valid) {
+          alert(validation.message);
+          return;
+        }
+
+        try {
+          const registerResult = await this.registerAPI(username, email, password, nickname);
+          
+          if (registerResult.success) {
+            this.hideRegisterModal();
+            this.showToast('注册成功！请登录');
+            
+            // 清空注册表单
+            document.getElementById('register-form').reset();
+            
+            // 显示登录弹窗
+            setTimeout(() => {
+              this.showLoginModal();
+            }, 1000);
+          } else {
+            alert(registerResult.message || '注册失败，请重试');
+          }
+        } catch (error) {
+          console.error('注册错误:', error);
+          alert('注册失败，请稍后重试');
+        }
+      }
+
+      // 注册API调用
+      async registerAPI(username, email, password, nickname) {
+        try {
+          const response = await fetch(window.APP_CONFIG.getApiUrl('/api/auth/register'), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              username,
+              email,
+              password,
+              nickname
+            })
+          });
+
+          const data = await response.json();
+          
+          if (response.ok) {
+            return {
+              success: true,
+              message: data.message || '注册成功'
+            };
+          } else {
+            return {
+              success: false,
+              message: data.error || '注册失败'
+            };
+          }
+        } catch (error) {
+          console.error('注册API调用失败:', error);
+          return {
+            success: false,
+            message: '网络错误，请稍后重试'
+          };
+        }
+      }
+
+      async handleLogin(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('remember-me').checked;
+
+        if (!username || !password) {
+          alert('请输入用户名和密码');
+          return;
+        }
+
+        // 模拟登录API调用
+        try {
+          const loginResult = await this.mockLoginAPI(username, password);
+          
+          if (loginResult.success) {
+            this.isLoggedIn = true;
+            this.userInfo = loginResult.userInfo;
+            
+            // 保存登录状态和用户信息
+            localStorage.setItem('userInfo', JSON.stringify(this.userInfo));
+            
+            // JWT token已在mockLoginAPI中保存
+            if (!rememberMe) {
+              // 如果不记住登录，设置token过期时间较短
+              sessionStorage.setItem('tempLogin', 'true');
+            }
+            
+            this.updateUI();
+            this.hideLoginModal();
+            
+            // 显示登录成功提示
+            this.showToast('登录成功！欢迎回来 ' + this.userInfo.nickname);
+          } else {
+            alert(loginResult.message || '登录失败，请检查用户名和密码');
+          }
+        } catch (error) {
+          console.error('登录错误:', error);
+          alert('登录失败，请稍后重试');
+        }
+      }
+
+      // 获取用户完整信息
+      async fetchUserProfile() {
+        try {
+          const token = localStorage.getItem('authToken');
+          if (!token) {
+            return { success: false, message: '未找到认证token' };
+          }
+
+          const response = await fetch(window.APP_CONFIG.getApiUrl('/api/user/profile'), {
+            method: 'GET',
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success) {
+            return {
+             success: true,
+             userInfo: {
+               id: data.data.id,
+               username: data.data.username,
+               email: data.data.email,
+               nickname: data.data.nickname || data.data.username,
+               avatar: data.data.avatar_url || 'assets/logo.jpg',
+               avatar_url: data.data.avatar_url,
+               bio: data.data.bio || '在趣缘星球寻找有趣的灵魂',
+               points: data.data.points || 0,
+               checkinDays: data.data.checkin_days || 0
+             }
+           };
+          } else {
+            return {
+              success: false,
+              message: data.message || '获取用户信息失败'
+            };
+          }
+        } catch (error) {
+          console.error('获取用户信息失败:', error);
+          return {
+            success: false,
+            message: '网络错误，请稍后重试'
+          };
+        }
+      }
+
+      // 真实登录API调用
+      async mockLoginAPI(username, password) {
+        try {
+          const response = await fetch(window.APP_CONFIG.getApiUrl('/api/auth/login'), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              username: username,
+              password: password
+            })
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success) {
+          // 登录成功，保存token
+          localStorage.setItem('authToken', data.token);
+          
+          // 获取完整的用户信息（包括头像）
+          const userProfileResult = await this.fetchUserProfile();
+          if (userProfileResult.success) {
+            this.isLoggedIn = true;
+            this.userInfo = userProfileResult.userInfo;
+            
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userInfo', JSON.stringify(this.userInfo));
+            
+            return {
+              success: true,
+              userInfo: this.userInfo
+            };
+          } else {
+            // 如果获取用户信息失败，使用登录返回的基本信息
+            this.isLoggedIn = true;
+            this.userInfo = {
+              id: data.user.id,
+              username: data.user.username,
+              email: data.user.email,
+              nickname: data.user.nickname || data.user.username,
+              avatar: data.user.avatar_url || 'assets/logo.jpg',
+              bio: data.user.bio || '在趣缘星球寻找有趣的灵魂',
+              points: data.user.points || 0,
+              checkinDays: data.user.checkin_days || 0
+            };
+            
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userInfo', JSON.stringify(this.userInfo));
+            
+            return {
+              success: true,
+              userInfo: this.userInfo
+            };
+          }
+          } else {
+            return {
+              success: false,
+              message: data.message || '登录失败'
+            };
+          }
+        } catch (error) {
+          console.error('登录API调用失败:', error);
+          return {
+            success: false,
+            message: '网络连接失败，请检查服务器是否启动'
+          };
+        }
+      }
+
+      updateUI() {
+        const loggedInSection = document.getElementById('logged-in-section');
+        const notLoggedInSection = document.getElementById('not-logged-in-section');
+        const logoutItem = document.getElementById('logout-item');
+
+        if (this.isLoggedIn && this.userInfo) {
+          // 显示已登录状态
+          if (loggedInSection) loggedInSection.classList.remove('hidden');
+          if (notLoggedInSection) notLoggedInSection.classList.add('hidden');
+          if (logoutItem) logoutItem.style.display = 'block';
+          
+          // 更新用户信息
+          this.updateUserInfo();
+        } else {
+          // 显示未登录状态
+          if (loggedInSection) loggedInSection.classList.add('hidden');
+          if (notLoggedInSection) notLoggedInSection.classList.remove('hidden');
+          if (logoutItem) logoutItem.style.display = 'none';
+        }
+      }
+
+      updateUserInfo() {
+        if (!this.userInfo) return;
+
+        const avatar = document.getElementById('user-avatar');
+        const nickname = document.getElementById('user-nickname');
+        const bio = document.getElementById('user-bio');
+        const pointsElement = document.getElementById('user-points');
+        const checkinElement = document.getElementById('user-checkin');
+
+        // 使用avatar_url字段，如果不存在则使用avatar字段，最后使用默认头像
+        const avatarUrl = this.userInfo.avatar_url || this.userInfo.avatar || 'assets/logo.jpg';
+        if (avatar) avatar.src = avatarUrl;
+        
+        if (nickname) nickname.textContent = this.userInfo.nickname;
+        if (bio) bio.textContent = this.userInfo.bio;
+        
+        // 隐藏积分和签到天数
+        if (pointsElement) {
+          pointsElement.style.display = 'none';
+        }
+        if (checkinElement) {
+          checkinElement.style.display = 'none';
+        }
+      }
+
+      showLogoutConfirm() {
+        if (confirm('确定要退出登录吗？')) {
+          this.logout();
+        }
+      }
+
+      logout() {
+        // 调用后端登出API
+        this.callLogoutAPI();
+        
+        // 清除本地认证数据
+        this.clearAuthData();
+        
+        this.showToast('已退出登录');
+      }
+
+      // 调用登出API
+      async callLogoutAPI() {
+        try {
+          const token = localStorage.getItem('authToken');
+          if (token) {
+            await fetch(window.APP_CONFIG.getApiUrl('/api/auth/logout'), {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+              }
+            });
+          }
+        } catch (error) {
+          console.error('登出API调用失败:', error);
+        }
+      }
+
+      showToast(message) {
+        // 创建简单的提示框
+        const toast = document.createElement('div');
+        toast.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-80 text-white px-4 py-2 rounded-lg z-50';
+        toast.textContent = message;
+        
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 3000);
+      }
+
+      // 显示编辑用户信息弹窗
+      showEditProfileModal() {
+        if (!this.isLoggedIn) {
+          this.showToast('请先登录');
+          return;
+        }
+        
+        // 填充当前用户信息到表单
+        const editNickname = document.getElementById('edit-nickname');
+        const editAvatarPreview = document.getElementById('edit-avatar-preview');
+        
+        if (editNickname && this.userInfo) {
+          editNickname.value = this.userInfo.nickname || '';
+        }
+        if (editAvatarPreview && this.userInfo) {
+          editAvatarPreview.src = this.userInfo.avatar || 'assets/logo.jpg';
+        }
+        
+        const modal = document.getElementById('edit-profile-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+        }
+      }
+
+      // 隐藏编辑用户信息弹窗
+      hideEditProfileModal() {
+        const modal = document.getElementById('edit-profile-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+        }
+      }
+
+      // 处理头像上传
+      handleAvatarUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // 验证文件类型
+        if (!file.type.startsWith('image/')) {
+          this.showToast('请选择图片文件');
+          return;
+        }
+
+        // 验证文件大小 (5MB)
+        if (file.size > 5 * 1024 * 1024) {
+          this.showToast('图片大小不能超过5MB');
+          return;
+        }
+
+        // 预览图片
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const preview = document.getElementById('edit-avatar-preview');
+          if (preview) {
+            preview.src = e.target.result;
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // 处理编辑用户信息表单提交
+      async handleEditProfile(event) {
+        event.preventDefault();
+        
+        const nickname = document.getElementById('edit-nickname').value.trim();
+        const avatarFile = document.getElementById('avatar-upload').files[0];
+        
+        // 验证昵称
+        if (!nickname || nickname.length < 2 || nickname.length > 20) {
+          this.showToast('昵称长度应为2-20个字符');
+          return;
+        }
+
+        try {
+          // 准备表单数据
+          const formData = new FormData();
+          formData.append('nickname', nickname);
+          
+          if (avatarFile) {
+            formData.append('avatar', avatarFile);
+          }
+
+          const result = await this.updateProfileAPI(formData);
+          
+          if (result.success) {
+            // 更新本地用户信息
+            this.userInfo.nickname = nickname;
+            if (result.avatarUrl) {
+              this.userInfo.avatar = result.avatarUrl;
+              this.userInfo.avatar_url = result.avatarUrl; // 同时更新avatar_url字段
+            }
+            
+            // 保存更新后的用户信息到localStorage
+            localStorage.setItem('userInfo', JSON.stringify(this.userInfo));
+            
+            // 更新UI
+            this.updateUI();
+            this.hideEditProfileModal();
+            
+            // 显示成功提示
+            this.showToast('个人信息更新成功！');
+          } else {
+            this.showToast(result.message || '更新失败，请稍后重试');
+          }
+        } catch (error) {
+          console.error('更新用户信息错误:', error);
+          this.showToast('更新失败，请稍后重试');
+        }
+      }
+
+      // 更新用户信息API调用
+      async updateProfileAPI(formData) {
+        try {
+          const token = localStorage.getItem('authToken');
+          if (!token) {
+            return { success: false, message: '请先登录' };
+          }
+
+          const response = await fetch(window.APP_CONFIG.getApiUrl('/api/user/profile'), {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`
+            },
+            body: formData
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success) {
+            return {
+              success: true,
+              avatarUrl: data.avatarUrl
+            };
+          } else {
+            return {
+              success: false,
+              message: data.message || '更新失败'
+            };
+          }
+        } catch (error) {
+          console.error('更新用户信息API错误:', error);
+          return {
+            success: false,
+            message: '网络错误，请稍后重试'
+          };
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // 初始化登录管理器
+      const loginManager = new LoginManager();
+      
+      // 原有的标签页激活逻辑
+      const tabs = document.querySelectorAll('nav a.tab-item');
+      function activate(el){
+        tabs.forEach(t => { t.classList.remove('text-brand'); t.classList.add('text-gray-600'); });
+        el.classList.remove('text-gray-600');
+        el.classList.add('text-brand');
+      }
+      const path = location.pathname.split('/').pop() || 'mine.html';
+      const current = Array.from(tabs).find(t => (t.getAttribute('href')||'').includes(path)) || tabs[3];
+      if(current) activate(current);
+      tabs.forEach(t => t.addEventListener('click', function(e){ const href = t.getAttribute('href'); if(!href || href === '#'){ e.preventDefault(); activate(t); }}));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <title>趣缘星球 · 组个局</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { DEFAULT: '#6C5CE7', dark: '#5B4BD0' }, card: '#E5E7EB' },
+          fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','Helvetica Neue','PingFang SC','Noto Sans CJK SC','Microsoft YaHei','Arial','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <!-- Iconfont（示例链接，后续替换为你的项目链接） -->
+  <link rel="stylesheet" href="https://at.alicdn.com/t/c/font_4780000_g2demo12345.css">
+  <style>
+    :root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+    .iconfont { font-family: "iconfont" !important; font-size: 20px; font-style: normal; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+  <!-- 安全区铺底 -->
+  <div class="fixed inset-x-0 top-0 h-[var(--safe-top)] bg-gray-50"></div>
+  <div class="fixed inset-x-0 bottom-0 h-[var(--safe-bottom)] bg-gray-50"></div>
+
+  <main class="min-h-screen flex flex-col pb-[calc(var(--safe-bottom)+80px)]">
+    <!-- 顶部栏 -->
+    <header class="pt-[var(--safe-top)] bg-white border-b border-gray-200">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+         
+          
+        </div>
+        <h1 class="text-lg font-semibold">组个局</h1>
+        <div class="w-6"></div>
+      </div>
+    </header>
+
+    <!-- 内容区 -->
+    <section class="flex-1 px-4 py-4 space-y-4">
+      <!-- 排行榜卡片 -->
+      <div class="rounded-xl bg-card border border-gray-200 p-4">
+        <h2 class="text-base font-semibold">排行榜</h2>
+        <p class="mt-1 text-xs text-gray-600">活跃度 TOP3 的社群，主题动态展示，可看主理人、成员数、活跃度（主题数）。</p>
+        <!-- Top3 列表 -->
+        <div class="mt-3 space-y-3">
+          <!-- 第1名 -->
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?w=56&h=56&fit=crop&crop=center" 
+                   alt="星球露营局" class="w-14 h-14 rounded-lg object-cover">
+              <div class="absolute -top-1 -right-1 w-5 h-5 bg-yellow-400 rounded-full flex items-center justify-center">
+                <span class="text-xs font-bold text-white">1</span>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">星球露营局</span>
+                <span class="text-xs text-gray-500">主题 26</span>
+              </div>
+              <div class="mt-0.5 text-xs text-gray-600">主理人：阿星 · 成员 138</div>
+            </div>
+          </div>
+          <!-- 第2名 -->
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=56&h=56&fit=crop&crop=center" 
+                   alt="城市夜跑团" class="w-14 h-14 rounded-lg object-cover">
+              <div class="absolute -top-1 -right-1 w-5 h-5 bg-gray-400 rounded-full flex items-center justify-center">
+                <span class="text-xs font-bold text-white">2</span>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">城市夜跑团</span>
+                <span class="text-xs text-gray-500">主题 19</span>
+              </div>
+              <div class="mt-0.5 text-xs text-gray-600">主理人：小跑 · 成员 96</div>
+            </div>
+          </div>
+          <!-- 第3名 -->
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=56&h=56&fit=crop&crop=center" 
+                   alt="周末桌游社" class="w-14 h-14 rounded-lg object-cover">
+              <div class="absolute -top-1 -right-1 w-5 h-5 bg-orange-400 rounded-full flex items-center justify-center">
+                <span class="text-xs font-bold text-white">3</span>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">周末桌游社</span>
+                <span class="text-xs text-gray-500">主题 12</span>
+              </div>
+              <div class="mt-0.5 text-xs text-gray-600">主理人：Nora · 成员 54</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 我的社群 -->
+      <div class="rounded-xl bg-white border border-gray-200 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-semibold">我的社群</h2>
+          <button class="text-xs text-brand">管理</button>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <!-- 社群卡片1 -->
+          <div class="relative group">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=80&h=80&fit=crop&crop=center" 
+                 alt="读书分享会" class="w-full h-20 rounded-lg object-cover">
+            <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-end p-2">
+              <span class="text-white text-xs font-medium">读书分享会</span>
+            </div>
+            <!-- 新消息提示 -->
+            <div class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+              <span class="text-xs font-bold text-white">3</span>
+            </div>
+          </div>
+          <!-- 社群卡片2 -->
+          <div class="relative group">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=80&h=80&fit=crop&crop=center" 
+                 alt="城市夜跑团" class="w-full h-20 rounded-lg object-cover">
+            <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-end p-2">
+              <span class="text-white text-xs font-medium">城市夜跑团</span>
+            </div>
+          </div>
+          <!-- 添加社群 -->
+          <div class="h-20 rounded-lg border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 hover:border-brand hover:text-brand transition-colors cursor-pointer">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span class="text-xs">加入</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 发现社群 -->
+      <div class="rounded-xl bg-white border border-gray-200 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-semibold">发现社群</h2>
+          <button class="text-xs text-brand">更多</button>
+        </div>
+        <div class="space-y-3">
+          <!-- 社群列表项1 -->
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=48&h=48&fit=crop&crop=center" 
+                 alt="摄影爱好者" class="w-12 h-12 rounded-lg object-cover">
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">摄影爱好者</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-gray-500">89人</span>
+                  <button class="px-2 py-1 text-xs bg-brand text-white rounded-full">加入</button>
+                </div>
+              </div>
+              <p class="mt-0.5 text-xs text-gray-600">用镜头记录生活的美好瞬间</p>
+            </div>
+          </div>
+          <!-- 社群列表项2 -->
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=48&h=48&fit=crop&crop=center" 
+                 alt="美食探店团" class="w-12 h-12 rounded-lg object-cover">
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">美食探店团</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-gray-500">156人</span>
+                  <button class="px-2 py-1 text-xs bg-brand text-white rounded-full">加入</button>
+                </div>
+              </div>
+              <p class="mt-0.5 text-xs text-gray-600">发现城市里的隐藏美味</p>
+            </div>
+          </div>
+          <!-- 社群列表项3 -->
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=48&h=48&fit=crop&crop=center" 
+                 alt="健身打卡群" class="w-12 h-12 rounded-lg object-cover">
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">健身打卡群</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-gray-500">203人</span>
+                  <button class="px-2 py-1 text-xs bg-brand text-white rounded-full">加入</button>
+                </div>
+              </div>
+              <p class="mt-0.5 text-xs text-gray-600">一起坚持运动，遇见更好的自己</p>
+            </div>
+          </div>
+          <!-- 社群列表项4 -->
+          <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=48&h=48&fit=crop&crop=center" 
+                 alt="编程学习社" class="w-12 h-12 rounded-lg object-cover">
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">编程学习社</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-gray-500">78人</span>
+                  <button class="px-2 py-1 text-xs bg-brand text-white rounded-full">加入</button>
+                </div>
+              </div>
+              <p class="mt-0.5 text-xs text-gray-600">从零开始学编程，技术改变生活</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部 Tabbar -->
+  <nav class="fixed left-0 right-0 bottom-0 pb-[calc(var(--safe-bottom)+8px)] bg-white border-t border-gray-200">
+    <div class="mx-auto max-w-screen-sm px-4 py-1 grid grid-cols-4">
+      <a href="index.html" class="tab-item flex flex-col items-center justify-center py-1 text-xs text-gray-600">
+        <!-- 首页图标 -->
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9,22 9,12 15,12 15,22"/>
+        </svg>
+        <span class="mt-0.5">首页</span>
+      </a>
+      <a href="group.html" class="tab-item flex flex-col items-center justify-center py-1 text-xs text-brand">
+        <!-- 组个局图标 -->
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-4h3v4h2v-7.5c0-1.1.9-2 2-2s2 .9 2 2V18h2v-4h3v4h1v2H3v-2h1z"/>
+          <circle cx="8" cy="6" r="2"/>
+          <circle cx="16" cy="6" r="2"/>
+        </svg>
+        <span class="mt-0.5">组个局</span>
+      </a>
+      <a href="bubble.html" class="tab-item flex flex-col items-center justify-center py-1 text-xs text-gray-600">
+        <!-- 冒个泡图标 -->
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <circle cx="12" cy="5" r="2"/>
+          <circle cx="18" cy="9" r="2"/>
+          <circle cx="6" cy="9" r="2"/>
+          <circle cx="18" cy="15" r="1"/>
+          <circle cx="6" cy="15" r="1"/>
+        </svg>
+        <span class="mt-0.5">冒个泡</span>
+      </a>
+      <a href="mine.html" class="tab-item flex flex-col items-center justify-center py-1 text-xs text-gray-600">
+        <!-- 我的图标 -->
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span class="mt-0.5">我的</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const tabs = document.querySelectorAll('nav a.tab-item');
+      function activate(el){
+        tabs.forEach(t => { t.classList.remove('text-brand'); t.classList.add('text-gray-600'); });
+        el.classList.remove('text-gray-600');
+        el.classList.add('text-brand');
+      }
+      const path = location.pathname.split('/').pop() || 'group.html';
+      const current = Array.from(tabs).find(t => (t.getAttribute('href')||'').includes(path)) || tabs[1];
+      if(current) activate(current);
+      tabs.forEach(t => t.addEventListener('click', function(e){ const href = t.getAttribute('href'); if(!href || href === '#'){ e.preventDefault(); activate(t); }}));
+    });
+  </script>
+</body>
+</html>

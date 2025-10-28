@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活动报名 - 趣缘星球</title>
+  <!-- 环境配置 -->
+  <script src="env-config.js"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#FF6B6B',
+            card: '#FAFAFA'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* 文本截断样式 */
+    .line-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <main class="min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="pt-[var(--safe-top)] bg-white border-b border-gray-200">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <button onclick="history.back()" class="w-8 h-8 flex items-center justify-center">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h1 class="text-lg font-semibold">活动报名</h1>
+        <div class="w-8"></div>
+      </div>
+    </header>
+
+    <!-- 加载状态 -->
+    <div id="loading" class="flex-1 flex items-center justify-center">
+      <div class="text-center">
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand mx-auto mb-2"></div>
+        <p class="text-gray-500 text-sm">加载中...</p>
+      </div>
+    </div>
+
+    <!-- 活动列表 -->
+    <div id="activities-container" class="flex-1 px-4 py-6 hidden">
+      <div id="activities-list" class="space-y-4">
+        <!-- 活动卡片将通过JavaScript动态生成 -->
+      </div>
+    </div>
+
+    <!-- 空状态 -->
+    <div id="empty-state" class="flex-1 flex items-center justify-center hidden">
+      <div class="text-center">
+<svg t="1761628120446" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5461" width="128" height="128"><path d="M512 71.972571a437.394286 437.394286 0 0 1 311.076571 128.804572 437.686857 437.686857 0 0 1 94.354286 139.922286A436.662857 436.662857 0 0 1 952.027429 512a437.394286 437.394286 0 0 1-128.804572 311.076571 437.686857 437.686857 0 0 1-139.922286 94.354286A436.662857 436.662857 0 0 1 512 952.027429a437.394286 437.394286 0 0 1-311.076571-128.804572 437.686857 437.686857 0 0 1-94.354286-139.922286A436.662857 436.662857 0 0 1 71.972571 512a437.394286 437.394286 0 0 1 128.804572-311.076571 437.686857 437.686857 0 0 1 139.922286-94.354286A436.662857 436.662857 0 0 1 512 71.972571zM512 0a512 512 0 0 0-512 512 512 512 0 0 0 512 512 512 512 0 0 0 512-512 512 512 0 0 0-512-512z m0 640a40.009143 40.009143 0 0 1-40.009143-40.009143V230.985143a40.009143 40.009143 0 1 1 80.018286 0v369.005714A40.009143 40.009143 0 0 1 512 640z m-44.982857 108.982857a44.982857 44.982857 0 1 0 89.965714 0 44.982857 44.982857 0 0 0-89.965714 0z" fill="#bfbfbf" p-id="5462"></path></svg>
+        <p class="text-gray-500">暂无活动</p>
+      </div>
+    </div>
+
+    <!-- 错误状态 -->
+    <div id="error-state" class="flex-1 flex items-center justify-center hidden">
+      <div class="text-center">
+        <svg class="w-16 h-16 text-red-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <p class="text-red-500 mb-2">加载失败</p>
+        <button onclick="loadActivities()" class="text-brand text-sm hover:underline">重试</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 格式化日期
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      const hour = date.getHours();
+      const minute = date.getMinutes();
+      return `${month}月${day}日 ${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+    }
+
+    // 获取状态标签样式
+    function getStatusBadge(status, currentParticipants, maxParticipants) {
+      // 如果活动状态是published且已满员，显示已满员
+      if (status === 'published' && currentParticipants >= maxParticipants) {
+        return `<div class="absolute top-3 left-3 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-medium">已满员</div>`;
+      }
+      
+      const statusMap = {
+        'published': { text: '报名中', class: 'bg-green-500' },
+        'draft': { text: '草稿', class: 'bg-gray-500' },
+        'cancelled': { text: '已取消', class: 'bg-red-500' },
+        'completed': { text: '已结束', class: 'bg-gray-500' }
+      };
+      const statusInfo = statusMap[status] || { text: '未知', class: 'bg-gray-500' };
+      return `<div class="absolute top-3 left-3 ${statusInfo.class} text-white px-2 py-1 rounded-full text-xs font-medium">${statusInfo.text}</div>`;
+    }
+
+    // 渲染活动卡片
+    function renderActivityCard(activity) {
+      const coverImage = activity.cover_image || 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&h-200&fit=crop&crop=center';
+      const fee = activity.fee > 0 ? `¥${activity.fee}` : '免费';
+      
+      return `
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden h-96 flex flex-col">
+          <div class="relative h-48 flex-shrink-0">
+            <img src="${coverImage}" alt="${activity.title}" class="w-full h-full object-cover">
+            ${getStatusBadge(activity.status, activity.current_participants, activity.max_participants)}
+            <div class="absolute top-3 right-3 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
+              已报名 ${activity.current_participants}/${activity.max_participants}
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex-1 min-h-0">
+              <h3 class="text-lg font-semibold text-gray-800 mb-2 line-clamp-1">${activity.title}</h3>
+              <p class="text-sm text-gray-600 mb-3 line-clamp-2">${activity.description || '暂无描述'}</p>
+              <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                <div class="flex items-center gap-1 truncate">
+                  <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                  </svg>
+                  <span class="truncate">${formatDate(activity.activity_time)}</span>
+                </div>
+                <div class="flex items-center gap-1 truncate">
+                  <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                  </svg>
+                  <span class="truncate">${activity.location}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+              <span class="text-brand font-semibold text-lg">${fee}</span>
+              <button onclick="goToActivityDetail(${activity.id})" class="bg-brand text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors">
+                立即报名
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 跳转到活动详情页
+    function goToActivityDetail(activityId) {
+      window.location.href = `activity-detail.html?id=${activityId}`;
+    }
+
+    // 加载活动列表
+    async function loadActivities() {
+      const loading = document.getElementById('loading');
+      const container = document.getElementById('activities-container');
+      const emptyState = document.getElementById('empty-state');
+      const errorState = document.getElementById('error-state');
+      const activitiesList = document.getElementById('activities-list');
+
+      // 显示加载状态
+      loading.classList.remove('hidden');
+      container.classList.add('hidden');
+      emptyState.classList.add('hidden');
+      errorState.classList.add('hidden');
+
+      try {
+        const response = await fetch(window.APP_CONFIG.getApiUrl('/api/activities?status=published&limit=50'));
+        
+        if (!response.ok) {
+          throw new Error('网络请求失败');
+        }
+
+        const result = await response.json();
+        
+        if (!result.success) {
+          throw new Error(result.error || '获取活动列表失败');
+        }
+
+        const activities = result.data;
+
+        // 隐藏加载状态
+        loading.classList.add('hidden');
+
+        if (activities.length === 0) {
+          // 显示空状态
+          emptyState.classList.remove('hidden');
+        } else {
+          // 渲染活动列表
+          activitiesList.innerHTML = activities.map(activity => renderActivityCard(activity)).join('');
+          container.classList.remove('hidden');
+        }
+
+      } catch (error) {
+        console.error('加载活动列表失败:', error);
+        
+        // 隐藏加载状态，显示错误状态
+        loading.classList.add('hidden');
+        errorState.classList.remove('hidden');
+      }
+    }
+
+    // 页面加载完成后获取活动列表
+    document.addEventListener('DOMContentLoaded', loadActivities);
+  </script>
+</body>
+</html>

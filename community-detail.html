@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <title>趣缘星球 · 社群详情</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { DEFAULT: '#6C5CE7', dark: '#5B4BD0' }, card: '#E5E7EB' },
+          fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','Helvetica Neue','PingFang SC','Noto Sans CJK SC','Microsoft YaHei','Arial','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+  <!-- 安全区铺底 -->
+  <div class="fixed inset-x-0 top-0 h-[var(--safe-top)] bg-white"></div>
+  <div class="fixed inset-x-0 bottom-0 h-[var(--safe-bottom)] bg-gray-50"></div>
+
+  <main class="min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="pt-[var(--safe-top)] bg-white border-b border-gray-200 sticky top-0 z-10">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <button onclick="history.back()" class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 transition-colors">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h1 class="text-lg font-semibold">社群详情</h1>
+        <button class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 transition-colors">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 社群封面 -->
+    <div class="relative">
+      <div class="h-48 bg-gradient-to-br from-brand to-purple-600"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+      
+      <!-- 社群头像和基本信息 -->
+      <div class="absolute bottom-0 left-0 right-0 p-6">
+        <div class="flex items-end gap-4">
+          <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center shadow-lg">
+            <svg class="w-10 h-10 text-brand" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <div class="flex-1 text-white">
+            <h2 class="text-2xl font-bold mb-1">城市夜跑团</h2>
+            <p class="text-white/90 text-sm">156 名成员 · 创建于 2023年3月</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 社群内容 -->
+    <div class="flex-1 px-4 py-6 space-y-6">
+      <!-- 社群介绍 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <h3 class="text-lg font-semibold mb-4">社群介绍</h3>
+        <p class="text-gray-700 leading-relaxed mb-4">
+          我们是一群热爱跑步的城市青年，致力于通过跑步建立健康的生活方式和积极的社交圈子。无论你是跑步新手还是资深跑者，都能在这里找到属于自己的节奏。
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-4">
+          每周我们会组织不同类型的跑步活动，从轻松的夜跑到挑战性的长距离训练，让每个人都能找到适合自己的运动方式。
+        </p>
+        
+        <!-- 社群数据 -->
+        <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-gray-100">
+          <div class="text-center">
+            <div class="text-2xl font-bold text-brand">156</div>
+            <div class="text-sm text-gray-500 mt-1">成员数量</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-bold text-green-600">24</div>
+            <div class="text-sm text-gray-500 mt-1">已举办活动</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-bold text-orange-600">4.8</div>
+            <div class="text-sm text-gray-500 mt-1">社群评分</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 社群管理员 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <h3 class="text-lg font-semibold mb-4">社群管理员</h3>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center">
+            <span class="text-white font-semibold">张</span>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-medium text-gray-900">张小跑</h4>
+            <p class="text-sm text-gray-500">跑步教练 · 马拉松完赛者</p>
+          </div>
+          <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+            私信
+          </button>
+        </div>
+      </div>
+
+      <!-- 活动列表 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold">社群活动</h3>
+          <div class="flex bg-gray-100 rounded-lg p-1">
+            <button class="px-3 py-1 bg-white text-brand rounded-md text-sm font-medium shadow-sm" id="upcoming-tab">
+              即将举行
+            </button>
+            <button class="px-3 py-1 text-gray-600 rounded-md text-sm font-medium" id="past-tab">
+              历史活动
+            </button>
+          </div>
+        </div>
+
+        <!-- 即将举行的活动 -->
+        <div id="upcoming-activities" class="space-y-4">
+          <!-- 活动卡片1 -->
+          <div class="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+            <div class="flex items-start gap-4">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=80&h=80&fit=crop" 
+                   alt="活动封面" class="w-16 h-16 rounded-lg object-cover">
+              <div class="flex-1">
+                <h4 class="font-semibold text-gray-900 mb-2">城市夜跑 · 江边5公里挑战</h4>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-2">
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    12月25日 19:00
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    </svg>
+                    江滨公园东门
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-500">28/50 人已报名</span>
+                  <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">报名中</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 活动卡片2 -->
+          <div class="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+            <div class="flex items-start gap-4">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=80&h=80&fit=crop" 
+                   alt="活动封面" class="w-16 h-16 rounded-lg object-cover">
+              <div class="flex-1">
+                <h4 class="font-semibold text-gray-900 mb-2">周末长跑训练 · 10公里挑战</h4>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-2">
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    12月28日 08:00
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    </svg>
+                    奥林匹克公园
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-500">15/30 人已报名</span>
+                  <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">报名中</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 活动卡片3 -->
+          <div class="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+            <div class="flex items-start gap-4">
+              <img src="https://images.unsplash.com/photo-1502904550040-7534597429ae?w=80&h=80&fit=crop" 
+                   alt="活动封面" class="w-16 h-16 rounded-lg object-cover">
+              <div class="flex-1">
+                <h4 class="font-semibold text-gray-900 mb-2">新年跑步挑战 · 元旦特别活动</h4>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-2">
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    1月1日 07:00
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    </svg>
+                    天安门广场
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-500">42/100 人已报名</span>
+                  <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">即将开始</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 历史活动 -->
+        <div id="past-activities" class="space-y-4 hidden">
+          <!-- 历史活动卡片1 -->
+          <div class="border border-gray-200 rounded-xl p-4 opacity-75">
+            <div class="flex items-start gap-4">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=80&h=80&fit=crop" 
+                   alt="活动封面" class="w-16 h-16 rounded-lg object-cover">
+              <div class="flex-1">
+                <h4 class="font-semibold text-gray-900 mb-2">秋季夜跑 · 赏月跑步</h4>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-2">
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    11月15日 19:00
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    </svg>
+                    朝阳公园
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-500">45/50 人参与</span>
+                  <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">已结束</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 历史活动卡片2 -->
+          <div class="border border-gray-200 rounded-xl p-4 opacity-75">
+            <div class="flex items-start gap-4">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=80&h=80&fit=crop" 
+                   alt="活动封面" class="w-16 h-16 rounded-lg object-cover">
+              <div class="flex-1">
+                <h4 class="font-semibold text-gray-900 mb-2">马拉松训练营 · 第一期</h4>
+                <div class="flex items-center gap-4 text-sm text-gray-500 mb-2">
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    10月20日 06:00
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    </svg>
+                    奥森公园
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-500">20/25 人参与</span>
+                  <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">已结束</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部操作按钮 -->
+    <div class="sticky bottom-0 bg-white border-t border-gray-200 p-4 pb-[calc(1rem+var(--safe-bottom))]">
+      <div class="flex gap-3">
+        <button class="flex-1 bg-brand text-white py-4 rounded-xl font-semibold text-lg hover:bg-brand-dark transition-colors shadow-lg" id="join-community-btn">
+          加入社群
+        </button>
+        <button class="px-6 py-4 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Tab切换功能
+    const upcomingTab = document.getElementById('upcoming-tab');
+    const pastTab = document.getElementById('past-tab');
+    const upcomingActivities = document.getElementById('upcoming-activities');
+    const pastActivities = document.getElementById('past-activities');
+
+    upcomingTab.addEventListener('click', function() {
+      upcomingTab.classList.add('bg-white', 'text-brand', 'shadow-sm');
+      upcomingTab.classList.remove('text-gray-600');
+      pastTab.classList.remove('bg-white', 'text-brand', 'shadow-sm');
+      pastTab.classList.add('text-gray-600');
+      
+      upcomingActivities.classList.remove('hidden');
+      pastActivities.classList.add('hidden');
+    });
+
+    pastTab.addEventListener('click', function() {
+      pastTab.classList.add('bg-white', 'text-brand', 'shadow-sm');
+      pastTab.classList.remove('text-gray-600');
+      upcomingTab.classList.remove('bg-white', 'text-brand', 'shadow-sm');
+      upcomingTab.classList.add('text-gray-600');
+      
+      pastActivities.classList.remove('hidden');
+      upcomingActivities.classList.add('hidden');
+    });
+
+    // 加入社群按钮点击事件
+    document.getElementById('join-community-btn').addEventListener('click', function() {
+      const button = this;
+      if (button.textContent.trim() === '加入社群') {
+        button.textContent = '已加入社群';
+        button.classList.remove('bg-brand', 'hover:bg-brand-dark');
+        button.classList.add('bg-green-600', 'hover:bg-green-700');
+        alert('成功加入城市夜跑团！');
+      } else {
+        button.textContent = '加入社群';
+        button.classList.remove('bg-green-600', 'hover:bg-green-700');
+        button.classList.add('bg-brand', 'hover:bg-brand-dark');
+        alert('已退出城市夜跑团！');
+      }
+    });
+
+    // 私信按钮点击事件
+    document.querySelector('.bg-gray-100').addEventListener('click', function() {
+      alert('私信功能开发中，敬请期待！');
+    });
+  </script>
+</body>
+</html>
